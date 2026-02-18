@@ -1,12 +1,13 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
 
 export default function Footer() {
   return (
     <footer className="bg-[#0f0f0f] text-white pt-12 md:pt-16 pb-10">
+      {" "}
       <div className="container-custom grid md:grid-cols-4 gap-12">
-
         {/* BRAND */}
         <div>
           <h3 className="heading text-2xl mb-4">COOL & CUTS</h3>
@@ -23,11 +24,31 @@ export default function Footer() {
           </h4>
 
           <ul className="space-y-2 text-gray-400">
-            <li><a href="#home" className="hover:text-white">Home</a></li>
-            <li><a href="#services" className="hover:text-white">Services</a></li>
-            <li><a href="#about" className="hover:text-white">About</a></li>
-            <li><a href="#gallery" className="hover:text-white">Gallery</a></li>
-            <li><a href="#contact" className="hover:text-white">Contact</a></li>
+            <li>
+              <a href="#home" className="hover:text-white">
+                Home
+              </a>
+            </li>
+            <li>
+              <a href="#services" className="hover:text-white">
+                Services
+              </a>
+            </li>
+            <li>
+              <a href="#about" className="hover:text-white">
+                About
+              </a>
+            </li>
+            <li>
+              <a href="#gallery" className="hover:text-white">
+                Gallery
+              </a>
+            </li>
+            <li>
+              <a href="#contact" className="hover:text-white">
+                Contact
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -63,32 +84,36 @@ export default function Footer() {
             </li>
 
             <li>
-              📍 Near Al Fakhr St - Al Zahiyah - E13<br />
+              📍 Near Al Fakhr St - Al Zahiyah - E13 <br />
               Abu Dhabi - United Arab Emirates
             </li>
           </ul>
 
-          {/* MAP PREVIEW */}
+          {/* MAP PREVIEW CARD */}
           <a
             href="https://maps.app.goo.gl/hPwHGNJy1RJr694J8"
             target="_blank"
             rel="noopener noreferrer"
             className="block mt-6 group"
           >
-            <div className="relative w-full h-36 rounded-md overflow-hidden border border-white/10">
+            <div className="relative w-full h-40 rounded-lg overflow-hidden border border-white/10">
               <Image
-                src="https://maps.googleapis.com/maps/api/staticmap?center=Abu+Dhabi&zoom=15&size=600x300&maptype=roadmap"
-                alt="Salon location map"
+                src="/images/map.jpg"
+                alt="Cool & Cuts salon location"
                 fill
-                className="object-cover group-hover:scale-105 transition duration-300"
+                sizes="(max-width: 768px) 100vw, 300px"
+                className="object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition" />
-            </div>
-            <p className="text-xs text-gray-400 mt-2 group-hover:text-white">
-              Tap to open in Google Maps →
-            </p>
-          </a>
 
+              {/* overlay */}
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition" />
+
+              {/* label */}
+              <div className="absolute bottom-3 left-3 text-xs tracking-wide text-white">
+                Tap to open in Google Maps →
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </footer>
