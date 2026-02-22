@@ -8,6 +8,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
+  // WhatsApp link
+  const whatsappLink =
+    "https://wa.me/971523744174?text=Hi%2C%20welcome!%20I%20would%20like%20to%20book%20a%20service.%20Please%20let%20me%20know%20available%20time.";
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
@@ -58,12 +62,15 @@ export default function Navbar() {
             Contact
           </Link>
 
-          <Link
-            href="#booking"
+          {/* WHATSAPP BOOK BUTTON */}
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="border border-black px-4 py-2 text-xs tracking-widest hover:bg-black hover:text-white transition duration-300"
           >
             BOOK NOW
-          </Link>
+          </a>
         </nav>
 
         {/* Mobile Button */}
@@ -92,13 +99,16 @@ export default function Navbar() {
               Contact
             </Link>
 
-            <Link
-              href="#booking"
+            {/* MOBILE WHATSAPP BUTTON */}
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="border border-black px-5 py-2 hover:bg-black hover:text-white transition"
             >
               Book Appointment
-            </Link>
+            </a>
           </div>
         </div>
       )}
